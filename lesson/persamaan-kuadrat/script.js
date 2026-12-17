@@ -30,6 +30,18 @@ const centerX = canvas.width / 2;
 const centerY = canvas.height / 2;
 const skala = 25; // 1 satuan di grafik = 25 piksel
 
+function cekMisi(a, b, c) {
+    const level = levels[currentLevel];
+    if (level.cek(a, b, c)) {
+        missionStatus.textContent = "✅ Berhasil!";
+        missionStatus.className = "text-success fw-bold small";
+        
+        if (currentLevel === levels.length - 1) {
+            missionStatus.textContent = "🎉 Semua Level Selesai!";
+        }
+    }
+}
+
 // Fungsi utama untuk menggambar ulang semuanya
 function gambarGrafik() {
     // Ambil nilai terbaru dari slider (ubah dari teks ke angka desimal)
