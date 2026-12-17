@@ -14,7 +14,11 @@ const infoBox = document.getElementById('infoBox');
 const missionBadge = document.getElementById('missionBadge');
 const missionStatus = document.getElementById('missionStatus');
 const missionText = document.getElementById('missionText');
-const nextLevelBtn = document.getElementById('nextLevelBtn');
+
+const progressBar = document.getElementById('progressBar');
+const slideCounter = document.getElementById('slideCounter');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
 
 let currentLevel = 0;
 let slideSekarang = 1;
@@ -152,46 +156,13 @@ function loadLevel() {
     missionText.textContent = level.text;
     missionStatus.textContent = "Belum selesai";
     missionStatus.className = "text-muted small";
-    nextLevelBtn.classList.add('d-none');
 }
-
-// Cek apakah nilai slider sekarang sudah memenuhi syarat misi
-function cekMisi(a, b, c) {
-    const level = levels[currentLevel];
-    if (level.cek(a, b, c)) {
-        missionStatus.textContent = "✅ Berhasil!";
-        missionStatus.className = "text-success fw-bold small";
-        
-        if (currentLevel < levels.length - 1) {
-            nextLevelBtn.classList.remove('d-none');
-        } else {
-            missionStatus.textContent = "🎉 Semua Level Selesai!";
-        }
-    }
-}
-
-// Tombol lanjut level
-nextLevelBtn.addEventListener('click', () => {
-    if (currentLevel < levels.length - 1) {
-        currentLevel++;
-        loadLevel();
-    }
-});
 
 // 3. Pasang pendengar event (event listener) ke setiap slider
 // Setiap kali digeser ('input'), fungsi gambarGrafik() langsung dijalankan
 sliderA.addEventListener('input', gambarGrafik);
 sliderB.addEventListener('input', gambarGrafik);
 sliderC.addEventListener('input', gambarGrafik);
-
-// 4. Jalankan sekali di awal saat halaman baru dibuka
-gambarGrafik();
-loadLevel();
-
-const progressBar = document.getElementById('progressBar');
-const slideCounter = document.getElementById('slideCounter');
-const prevBtn = document.getElementById('prevBtn');
-const nextBtn = document.getElementById('nextBtn');
 
 function jawabPemanasan(pilihan) {
     const fb = document.getElementById('feedbackPemanasan');
