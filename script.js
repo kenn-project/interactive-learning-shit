@@ -30,7 +30,7 @@ function gambarGrafik() {
     valC.textContent = c;
 
     // Bersihkan seluruh canvas sebelum menggambar ulang
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    contex.clearRect(0, 0, canvas.width, canvas.height);
 
     // Panggil fungsi-fungsi pembantu
     gambarGridDanSumbu();
@@ -41,44 +41,44 @@ function gambarGrafik() {
 // Fungsi untuk menggambar kotak grid dan garis sumbu X / Y
 function gambarGridDanSumbu() {
     // Gambar garis kotak-kotak tipis (grid)
-    ctx.strokeStyle = '#e9ecef';
-    ctx.lineWidth = 1;
+    contex.strokeStyle = '#e9ecef';
+    contex.lineWidth = 1;
 
     for (let x = centerX % skala; x <= canvas.width; x += skala) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, canvas.height);
-        ctx.stroke();
+        contex.beginPath();
+        contex.moveTo(x, 0);
+        contex.lineTo(x, canvas.height);
+        contex.stroke();
     }
     for (let y = centerY % skala; y <= canvas.height; y += skala) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(canvas.width, y);
-        ctx.stroke();
+        contex.beginPath();
+        contex.moveTo(0, y);
+        contex.lineTo(canvas.width, y);
+        contex.stroke();
     }
 
     // Gambar sumbu X dan Y utama (warna gelap)
-    ctx.strokeStyle = '#343a40';
-    ctx.lineWidth = 2;
+    contex.strokeStyle = '#343a40';
+    contex.lineWidth = 2;
 
     // Sumbu X (horizontal)
-    ctx.beginPath();
-    ctx.moveTo(0, centerY);
-    ctx.lineTo(canvas.width, centerY);
-    ctx.stroke();
+    contex.beginPath();
+    contex.moveTo(0, centerY);
+    contex.lineTo(canvas.width, centerY);
+    contex.stroke();
 
     // Sumbu Y (vertikal)
-    ctx.beginPath();
-    ctx.moveTo(centerX, 0);
-    ctx.lineTo(centerX, canvas.height);
-    ctx.stroke();
+    contex.beginPath();
+    contex.moveTo(centerX, 0);
+    contex.lineTo(centerX, canvas.height);
+    contex.stroke();
 }
 
 // Fungsi untuk menggambar kurva y = ax^2 + bx + c
 function gambarParabola(a, b, c) {
-    ctx.strokeStyle = '#0d6efd'; // Biru Bootstrap
-    ctx.lineWidth = 3;
-    ctx.beginPath();
+    contex.strokeStyle = '#0d6efd'; // Biru Bootstrap
+    contex.lineWidth = 3;
+    contex.beginPath();
 
     // Looping setiap piksel dari ujung kiri (0) sampai ujung kanan (400)
     for (let px = 0; px <= canvas.width; px++) {
@@ -93,12 +93,12 @@ function gambarParabola(a, b, c) {
         const py = centerY - (y * skala);
 
         if (px === 0) {
-            ctx.moveTo(px, py);
+            contex.moveTo(px, py);
         } else {
-            ctx.lineTo(px, py);
+            contex.lineTo(px, py);
         }
     }
-    ctx.stroke();
+    contex.stroke();
 }
 
 // Fungsi untuk mengubah teks penjelasan di kotak bawah
