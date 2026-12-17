@@ -5,7 +5,6 @@ const sliderA = document.getElementById("sliderA")
 const sliderB = document.getElementById("sliderB")
 const sliderC = document.getElementById("sliderC")
 
-// why is Val
 const valA = document.getElementById('valA');
 const valB = document.getElementById('valB');
 const valC = document.getElementById('valC');
@@ -36,6 +35,7 @@ function gambarGrafik() {
     gambarGridDanSumbu();
     gambarParabola(a, b, c);
     updateInfoBox(a, b, c);
+    cekMisi(a, b, c);
 }
 
 // Fungsi untuk menggambar kotak grid dan garis sumbu X / Y
@@ -115,6 +115,67 @@ function updateInfoBox(a, b, c) {
     }
 }
 
+// Ambil elemen HTML misi
+const missionBadge = document.getElementById('missionBadge');
+const missionStatus = document.getElementById('missionStatus');
+const missionText = document.getElementById('missionText');
+const nextLevelBtn = document.getElementById('nextLevelBtn');
+
+// Daftar Misi Level 1-3
+const levels = [
+    {
+        text: "Buat grafiknya terbuka ke bawah dan memotong sumbu Y tepat di angka 2.",
+        cek: (a, b, c) => a < 0 && c === 2
+    },
+    {
+        text: "Atur grafiknya supaya menyentuh sumbu X tepat di satu titik (tidak memotong 2 titik, tidak melayang).",
+        cek: (a, b, c) => {
+            if (a === 0) return false;
+            const D = b * b - 4 * a * c; // Rumus Diskriminan
+            return D === 0;
+        }
+    },
+    {
+        text: "Bikin kurva terbuka ke atas dengan titik puncak tepat di (0, -4).",
+        cek: (a, b, c) => a > 0 && b === 0 && c === -4
+    }
+];
+
+let currentLevel = 0;
+
+// Tampilkan misi sesuai level aktif
+function loadLevel() {
+    const level = levels[currentLevel];
+    missionBadge.textContent = `Level ${currentLevel + 1} / ${levels.length}`;
+    missionText.textContent = level.text;
+    missionStatus.textContent = "Belum selesai";
+    missionStatus.className = "text-muted small";
+    nextLevelBtn.classList.add('d-none');
+}
+
+// Cek apakah nilai slider sekarang sudah memenuhi syarat misi
+function cekMisi(a, b, c) {
+    const level = levels[currentLevel];
+    if (level.cek(a, b, c)) {
+        missionStatus.textContent = "✅ Berhasil!";
+        missionStatus.className = "text-success fw-bold small";
+        
+        if (currentLevel < levels.length - 1) {
+            nextLevelBtn.classList.remove('d-none');
+        } else {
+            missionStatus.textContent = "🎉 Semua Level Selesai!";
+        }
+    }
+}
+
+// Tombol lanjut level
+nextLevelBtn.addEventListener('click', () => {
+    if (currentLevel < levels.length - 1) {
+        currentLevel++;
+        loadLevel();
+    }
+});
+
 // 3. Pasang pendengar event (event listener) ke setiap slider
 // Setiap kali digeser ('input'), fungsi gambarGrafik() langsung dijalankan
 sliderA.addEventListener('input', gambarGrafik);
@@ -123,3 +184,4 @@ sliderC.addEventListener('input', gambarGrafik);
 
 // 4. Jalankan sekali di awal saat halaman baru dibuka
 gambarGrafik();
+loadLevel();

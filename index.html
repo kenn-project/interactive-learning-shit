@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,7 +22,7 @@
 
         <!-- Area Utama (2 Kolom: Grafik di kiri, Kontrol di kanan) -->
         <div class="row justify-content-center align-items-center g-4">
-            
+
             <!-- Kolom Kiri: Canvas Grafik -->
             <div class="col-md-6 text-center">
                 <div class="card shadow-sm p-3">
@@ -66,6 +67,18 @@
                         Parabola terbuka ke atas.
                     </div>
                 </div>
+
+                <!-- Kotak Misi / Tantangan -->
+                <div class="card shadow-sm p-3 mb-3 border-primary">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span id="missionBadge" class="badge bg-primary">Level 1 / 3</span>
+                        <span id="missionStatus" class="text-muted small">Belum selesai</span>
+                    </div>
+                    <p id="missionText" class="mb-2 fw-medium">Memuat misi...</p>
+                    <button id="nextLevelBtn" class="btn btn-success btn-sm w-100 d-none">
+                        Lanjut ke Level Berikutnya →
+                    </button>
+                </div>
             </div>
 
         </div>
@@ -74,4 +87,5 @@
     <!-- Link ke file JavaScript kita -->
     <script src="script.js"></script>
 </body>
+
 </html>
