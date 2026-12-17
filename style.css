@@ -1,0 +1,14 @@
+/* Memastikan canvas responsif dan tidak terpotong di layar kecil */
+canvas {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    background-color: #ffffff;
+}
+
+/* Mempertegas tampilan badge angka di sebelah label slider */
+.badge {
+    font-size: 0.9rem;
+    min-width: 40px;
+}
