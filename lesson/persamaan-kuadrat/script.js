@@ -10,6 +10,16 @@ const valB = document.getElementById('valB');
 const valC = document.getElementById('valC');
 const infoBox = document.getElementById('infoBox');
 
+// Ambil elemen HTML misi
+const missionBadge = document.getElementById('missionBadge');
+const missionStatus = document.getElementById('missionStatus');
+const missionText = document.getElementById('missionText');
+const nextLevelBtn = document.getElementById('nextLevelBtn');
+
+let currentLevel = 0;
+let slideSekarang = 1;
+const totalSlide = 6;
+
 // 2. Pengaturan skala grafik
 // Canvas berukuran 400x400 px -> titik tengah (0,0) ada di (200, 200)
 const centerX = canvas.width / 2;
@@ -115,12 +125,6 @@ function updateInfoBox(a, b, c) {
     }
 }
 
-// Ambil elemen HTML misi
-const missionBadge = document.getElementById('missionBadge');
-const missionStatus = document.getElementById('missionStatus');
-const missionText = document.getElementById('missionText');
-const nextLevelBtn = document.getElementById('nextLevelBtn');
-
 // Daftar Misi Level 1-3
 const levels = [
     {
@@ -140,8 +144,6 @@ const levels = [
         cek: (a, b, c) => a > 0 && b === 0 && c === -4
     }
 ];
-
-let currentLevel = 0;
 
 // Tampilkan misi sesuai level aktif
 function loadLevel() {
@@ -185,11 +187,6 @@ sliderC.addEventListener('input', gambarGrafik);
 // 4. Jalankan sekali di awal saat halaman baru dibuka
 gambarGrafik();
 loadLevel();
-
-
-
-let slideSekarang = 1;
-const totalSlide = 6;
 
 const progressBar = document.getElementById('progressBar');
 const slideCounter = document.getElementById('slideCounter');
