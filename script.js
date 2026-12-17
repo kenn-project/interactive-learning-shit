@@ -1,5 +1,5 @@
 const canvas = document.getElementById("grafikKuadrat")
-const contex = canvas.getContex("2d")
+const contex = canvas.getContext("2d")
 
 const sliderA = document.getElementById("sliderA")
 const sliderB = document.getElementById("sliderB")
