@@ -185,3 +185,57 @@ sliderC.addEventListener('input', gambarGrafik);
 // 4. Jalankan sekali di awal saat halaman baru dibuka
 gambarGrafik();
 loadLevel();
+
+
+
+let slideSekarang = 1;
+const totalSlide = 6;
+
+const progressBar = document.getElementById('progressBar');
+const slideCounter = document.getElementById('slideCounter');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+function jawabPemanasan(pilihan) {
+    const fb = document.getElementById('feedbackPemanasan');
+    fb.className = 'alert alert-info mt-3 mb-0';
+    fb.textContent = pilihan === 'bawah'
+        ? 'Tebakanmu menarik! Yuk kita cek alasannya di slide berikutnya.'
+        : 'Hmm, belum tepat — tapi santai aja! Yuk lihat kenapa di slide berikutnya.';
+}
+
+function pergiKeSlide(nomor) {
+    slideSekarang = nomor;
+
+    // Sembunyikan semua slide
+    document.querySelectorAll('.slide').forEach(el => el.classList.add('d-none'));
+
+    if (slideSekarang === 1) {
+        document.getElementById('slide1').classList.remove('d-none');
+    } else if (slideSekarang === 2) {
+        document.getElementById('slide2').classList.remove('d-none');
+    } else if (slideSekarang >= 3 && slideSekarang <= 5) {
+        document.getElementById('slideLab').classList.remove('d-none');
+        currentLevel = slideSekarang - 3; // Slide 3=Level 0, Slide 4=Level 1, Slide 5=Level 2
+        loadLevel();
+        gambarGrafik();
+    } else if (slideSekarang === 6) {
+        document.getElementById('slide6').classList.remove('d-none');
+    }
+
+    // Update progress bar & tombol navigasi
+    progressBar.style.width = `${(slideSekarang / totalSlide) * 100}%`;
+    slideCounter.textContent = `${slideSekarang} / ${totalSlide}`;
+    prevBtn.disabled = slideSekarang === 1;
+    nextBtn.disabled = slideSekarang === totalSlide;
+}
+
+function gantiSlide(arah) {
+    const target = slideSekarang + arah;
+    if (target >= 1 && target <= totalSlide) {
+        pergiKeSlide(target);
+    }
+}
+
+// Jalankan slide pertama saat halaman dibuka
+pergiKeSlide(1);
