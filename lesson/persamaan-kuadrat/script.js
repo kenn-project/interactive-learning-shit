@@ -4,8 +4,8 @@
 // what is this school actually want
 // programmer? developer? or a vibe coder
 
-const canvas = document.getElementById("grafikKuadrat")
-const contex = canvas.getContext("2d")
+// const canvas = document.getElementById("grafikKuadrat")
+// const contex = canvas.getContext("2d")
 
 const sliderA = document.getElementById("sliderA")
 const sliderB = document.getElementById("sliderB")
