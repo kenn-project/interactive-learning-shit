@@ -48,7 +48,6 @@ Ulangan Akhir — tantangan campuran dari semua materi di atas.
 - hapus elemen lama
 
 
-2. **Tarik Data (Fetch):** Di `script.js`, tambahkan `fetch('../../assets/course/persamaan-kuadrat.json')` dan cek hasilnya dulu di `console.log()` biar yakin file terbaca.
-3. **Render Peta Jalur:** Looping isi array JSON tadi pakai `.forEach()` untuk bikin tombol-tombol bulat kursus secara otomatis di halaman depan `persamaan-kuadrat`.
+
 4. **Sambungkan ke Slide:** Bikin fungsi saat tombol kursus diklik, isi `content` dari kursus tersebut langsung dimuat ke tampilan slide/kuis sesuai `type`-nya (`multiple-choice`, `material`, atau `graph-slider`).
 5. **Kunci Progres (`localStorage`):** Simpan `id` kursus yang sudah selesai ke `localStorage` supaya kursus berikutnya (`defaultStatus: "locked"`) otomatis terbuka.

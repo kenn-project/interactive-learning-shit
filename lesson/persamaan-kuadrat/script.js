@@ -17,6 +17,15 @@ const valC = document.getElementById('valC');
 const infoBox = document.getElementById('infoBox');
 
 
+
+// Canvas berukuran 400x400 px -> titik tengah (0,0) ada di (200, 200)
+const centerX = canvas.width / 2;
+const centerY = canvas.height / 2;
+const skala = 25; // 1 satuan di grafik = 25 piksel
+
+
+
+
 // Ambil elemen HTML misi
 const missionBadge = document.getElementById('missionBadge');
 const missionStatus = document.getElementById('missionStatus');
@@ -44,8 +53,8 @@ const totalSlide = 6;
 
 let semuaKursus = []
 
-// what it does?
-// how's the i/o flow?
+// what it does? ambil data kursus
+// how's the i/o flow? saat fungsi dipanggil. js fetch ke .json. ubah ke objek js. simpan ke variabeel lokal.
 async function muatKursus() {
     try {
         const response = await fetch("../../assets/course/persamaan-kuadrat.json")
@@ -54,13 +63,51 @@ async function muatKursus() {
         }
         semuaKursus = await response.json()
         console.log('Data kursus berhasil dimuat:', semuaKursus);
+        renderRoadmap()
 
     } catch (error) {
         console.error('Error:', error);
     }
 }
 
-muatKursus()
+function renderRoadmap() {
+    const roadmapContainer = document.getElementById("roadmapContainer")
+    roadmapContainer.innerHTML = ""
+
+    semuaKursus.forEach((kursus, index) => {
+        const isLocked = kursus.defaultStatus === "locked"
+
+        // Buat pembungkus tiap node (tombol bulat + judul)
+        const node = document.createElement('div');
+        node.className = 'd-flex flex-column align-items-center';
+
+        // Buat tombol bulat ala Duolingo
+        const btn = document.createElement('button');
+        btn.className = `btn rounded-circle fw-bold shadow-sm d-flex align-items-center justify-content-center ${
+            isLocked ? 'btn-secondary' : 'btn-primary'
+        }`;
+
+        btn.style.width = '72px';
+        btn.style.height = '72px';
+        btn.style.fontSize = '1.25rem';
+        btn.disabled = isLocked;
+        btn.textContent = isLocked ? '🔒' : index + 1;
+
+        // Nanti pas diklik akan membuka slide kursus tersebut
+        btn.addEventListener('click', () => {
+            console.log('Buka kursus:', kursus.id);
+        });
+
+        // Label judul kursus di bawah tombol
+        const label = document.createElement('span');
+        label.className = `mt-2 fw-semibold small ${isLocked ? 'text-muted' : 'text-dark'}`;
+        label.textContent = kursus.title;
+
+        node.appendChild(btn);
+        node.appendChild(label);
+        roadmapContainer.appendChild(node);
+    })
+}
 
 
 
@@ -92,18 +139,11 @@ muatKursus()
 
 
 
-
-
-// 2. Pengaturan skala grafik
-// Canvas berukuran 400x400 px -> titik tengah (0,0) ada di (200, 200)
-const centerX = canvas.width / 2;
-const centerY = canvas.height / 2;
-const skala = 25; // 1 satuan di grafik = 25 piksel
 
 
 // Fungsi utama untuk menggambar ulang semuanya
-// what it does?
-// how is the i/o flow?
+// what it does? gambar grafik, grid, sumbu dan parabola
+// how is the i/o flow? ambil input slider, panggil fungsi gambarGridDanSumbu, 
 function gambarGrafik() {
     // Ambil nilai terbaru dari slider (ubah dari teks ke angka desimal)
     const a = parseFloat(sliderA.value);

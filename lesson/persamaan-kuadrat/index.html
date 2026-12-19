@@ -7,141 +7,41 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="../../assets/style/style.css">
 </head>
-<body class="bg-light">
 
+<body class="bg-light">
     <!-- Header Minimal + Progress Bar -->
     <nav class="navbar bg-white border-bottom sticky-top">
         <div class="container py-1" style="max-width: 820px;">
-            <a href="../../" class="btn btn-sm btn-outline-secondary">← Menu</a>
-            <div class="progress flex-grow-1 mx-3" style="height: 8px;">
-                <div id="progressBar" class="progress-bar bg-primary" style="width: 16%;"></div>
+            <a id="backBtn" href="../../" class="btn btn-sm btn-outline-secondary">← Menu</a>
+            <div id="progressWrapper" class="progress flex-grow-1 mx-3 d-none" style="height: 8px;">
+                <div id="progressBar" class="progress-bar bg-primary" style="width: 0%;"></div>
             </div>
-            <span id="slideCounter" class="small text-muted fw-semibold">1 / 6</span>
+            <span id="slideCounter" class="small text-muted fw-semibold d-none">1 / 6</span>
         </div>
     </nav>
 
     <div class="container py-4" style="max-width: 820px;">
-
-        <!-- SLIDE 1: Soal Pemanasan (Tebak Awal) -->
-        <div id="slide1" class="slide card shadow-sm p-4 text-center">
-            <span class="badge bg-warning text-dark align-self-center mb-2">Pemanasan</span>
-            <h3 class="fw-bold mb-3">Tebak Bentuk Grafiknya!</h3>
-            <p class="text-muted">Menurutmu, persamaan <strong>y = -2x² + 3</strong> itu bentuk kurvanya melengkung ke mana?</p>
-            
-            <div class="d-flex justify-content-center gap-3 my-3">
-                <button class="btn btn-outline-primary px-4 py-2" onclick="jawabPemanasan('atas')">
-                    Terbuka ke Atas (∪)
-                </button>
-                <button class="btn btn-outline-primary px-4 py-2" onclick="jawabPemanasan('bawah')">
-                    Terbuka ke Bawah (∩)
-                </button>
-            </div>
-            <div id="feedbackPemanasan" class="alert d-none mt-2 mb-0"></div>
-        </div>
-
-        <!-- SLIDE 2: Penjelasan Singkat -->
-        <div id="slide2" class="slide card shadow-sm p-4 d-none">
-            <span class="badge bg-info text-dark align-self-start mb-2">Konsep Inti</span>
-            <h3 class="fw-bold mb-3">Peran a, b, dan c</h3>
-            <p>Bentuk umum persamaan kuadrat adalah <strong>y = ax² + bx + c</strong>. Setiap huruf punya tugas sendiri:</p>
-            <ul class="list-group list-group-flush mb-3">
-                <li class="list-group-item">
-                    <span class="badge bg-primary me-2">a</span>
-                    Menentukan <strong>arah bukaan</strong> kurva. Jika positif (+), terbuka ke atas. Jika negatif (-), terbuka ke bawah.
-                </li>
-                <li class="list-group-item">
-                    <span class="badge bg-success me-2">b</span>
-                    Menggeser posisi <strong>titik puncak</strong> ke kiri atau kanan.
-                </li>
-                <li class="list-group-item">
-                    <span class="badge bg-danger me-2">c</span>
-                    Titik tempat kurva memotong <strong>sumbu Y</strong> di (0, c).
-                </li>
-            </ul>
-            <p class="text-muted small mb-0">Sekarang yuk coba langsung di 3 tantangan interaktif berikutnya!</p>
-        </div>
-
-        <!-- SLIDE 3–5: Area Latihan Interaktif (Level 1–3) -->
-        <div id="slideLab" class="slide d-none">
-            <!-- Kotak Misi -->
-            <div class="card shadow-sm p-3 mb-3 border-primary">
-                <div class="d-flex justify-content-between align-items-center mb-1">
-                    <span id="missionBadge" class="badge bg-primary">Level 1 / 3</span>
-                    <span id="missionStatus" class="text-muted small">Belum selesai</span>
-                </div>
-                <p id="missionText" class="mb-0 fw-medium">Memuat misi...</p>
-            </div>
-
-            <div class="row g-3 align-items-center">
-                <!-- Canvas -->
-                <div class="col-md-6 text-center">
-                    <div class="card shadow-sm p-2">
-                        <canvas id="grafikKuadrat" width="400" height="400"></canvas>
-                    </div>
-                </div>
-
-                <!-- Sliders -->
-                <div class="col-md-6">
-                    <div class="card shadow-sm p-4">
-                        <h6 class="fw-bold mb-3">Atur Nilai Variabel</h6>
-
-                        <div class="mb-3">
-                            <label for="sliderA" class="form-label d-flex justify-content-between">
-                                <span>Nilai <strong>a</strong></span>
-                                <span id="valA" class="badge bg-primary">1</span>
-                            </label>
-                            <input type="range" class="form-range" id="sliderA" min="-5" max="5" step="0.5" value="1">
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="sliderB" class="form-label d-flex justify-content-between">
-                                <span>Nilai <strong>b</strong></span>
-                                <span id="valB" class="badge bg-success">0</span>
-                            </label>
-                            <input type="range" class="form-range" id="sliderB" min="-5" max="5" step="0.5" value="0">
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="sliderC" class="form-label d-flex justify-content-between">
-                                <span>Nilai <strong>c</strong></span>
-                                <span id="valC" class="badge bg-danger">0</span>
-                            </label>
-                            <input type="range" class="form-range" id="sliderC" min="-5" max="5" step="0.5" value="0">
-                        </div>
-
-                        <div id="infoBox" class="alert alert-info mt-2 mb-0 small">
-                            Parabola terbuka ke atas.
-                        </div>
-                    </div>
-                </div>
+        <!-- 1. TAMPILAN ROADMAP (Jalur Vertikal ala Duolingo) -->
+        <div id="roadmapView" class="text-center">
+            <h3 class="fw-bold mb-1">Persamaan Kuadrat</h3>
+            <p class="text-muted mb-4">Pilih kursus untuk mulai belajar</p>
+            <div id="roadmapContainer" class="d-flex flex-column align-items-center gap-4">
+                <!-- Tombol bulat kursus akan di-generate otomatis oleh JS di sini -->
             </div>
         </div>
 
-        <!-- SLIDE 6: Penjelasan Materi Lanjutan (Ringkasan) -->
-        <div id="slide6" class="slide card shadow-sm p-4 d-none">
-            <span class="badge bg-success align-self-start mb-2">Selesai!</span>
-            <h3 class="fw-bold mb-3">Rahasia Diskriminan (D)</h3>
-            <p>Di Level 2 tadi, kamu sudah menemukan kondisi di mana kurva menyentuh sumbu X tepat di satu titik. Dalam matematika, itu diatur oleh <strong>Diskriminan</strong>:</p>
-            <div class="alert alert-light border text-center fs-5 fw-bold my-2">
-                D = b² - 4ac
+        <!-- 2. TAMPILAN LESSON / SLIDE (Tersembunyi sampai kursus diklik) -->
+        <div id="lessonView" class="d-none">
+            <div id="slideContainer">
+                <!-- Isi slide (material / multiple-choice / graph-slider) di-render JS di sini -->
             </div>
-            <ul class="mt-2 mb-3">
-                <li><strong>D &gt; 0:</strong> Kurva memotong sumbu X di <strong>2 titik</strong>.</li>
-                <li><strong>D = 0:</strong> Kurva menyinggung sumbu X di <strong>1 titik</strong>.</li>
-                <li><strong>D &lt; 0:</strong> Kurva tidak menyentuh sumbu X (<strong>melayang</strong>).</li>
-            </ul>
-            <div class="d-flex gap-2">
-                <a href="../../" class="btn btn-outline-secondary">← Kembali ke Menu</a>
-                <button class="btn btn-primary" onclick="pergiKeSlide(1)">Ulangi Pelajaran</button>
+
+            <!-- Navigasi Bawah -->
+            <div class="d-flex justify-content-between mt-3">
+                <button id="prevBtn" class="btn btn-outline-secondary" onclick="gantiSlide(-1)">← Sebelumnya</button>
+                <button id="nextBtn" class="btn btn-primary" onclick="gantiSlide(1)">Lanjut →</button>
             </div>
         </div>
-
-        <!-- Navigasi Bawah -->
-        <div class="d-flex justify-content-between mt-4">
-            <button id="prevBtn" class="btn btn-outline-secondary" onclick="gantiSlide(-1)" disabled>← Sebelumnya</button>
-            <button id="nextBtn" class="btn btn-primary" onclick="gantiSlide(1)">Lanjut →</button>
-        </div>
-
     </div>
 
     <script src="script.js"></script>
