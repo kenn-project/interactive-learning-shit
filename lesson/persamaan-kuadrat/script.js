@@ -93,7 +93,7 @@ function renderSlide() {
     document.getElementById('nextBtn').textContent = indexSlide === totalSlide - 1 ? 'Selesai ✓' : 'Lanjut →';
 
     if (currentSlide.type === 'material') {
-        container.innerHTML = `
+        slideContainer.innerHTML = `
             <div class="card p-4 shadow-sm">
                 <span class="badge bg-primary mb-2 align-self-start">${currentSlide.category}</span>
                 <p class="fs-5 mb-0">${currentSlide.text}</p>
@@ -106,7 +106,7 @@ function renderSlide() {
             `<button class="btn btn-outline-primary w-100 text-start mb-2" onclick="cekPilihan('${opsi}')">${opsi}</button>`
         ).join('');
 
-        container.innerHTML = `
+        slideContainer.innerHTML = `
             <div class="card p-4 shadow-sm">
                 <span class="badge bg-warning text-dark mb-2 align-self-start">${currentSlide.category}</span>
                 <h5 class="mb-3">${currentSlide.question}</h5>
@@ -116,7 +116,7 @@ function renderSlide() {
         `;
 
     } else if (currentSlide.type === 'graph-slider') {
-        container.innerHTML = `
+        slideContainer.innerHTML = `
             <div class="card p-4 shadow-sm">
                 <span class="badge bg-success mb-2 align-self-start">${currentSlide.category}</span>
                 <h5 class="mb-2">${currentSlide.question}</h5>
