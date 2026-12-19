@@ -88,7 +88,7 @@ function renderSlide() {
     slideContainer = document.getElementById('slideContainer');
 
     document.getElementById('progressBar').style.width = `${((indexSlide + 1) / totalSlide) * 100}%`;
-    document.getElementById('slideCounter').textContent = `${indexSlide + 1 / totalSlide}`;
+    document.getElementById('slideCounter').textContent = `${indexSlide + 1} / ${totalSlide}`;
     document.getElementById('prevBtn').disabled = indexSlide === 0;
     document.getElementById('nextBtn').textContent = indexSlide === totalSlide - 1 ? 'Selesai ✓' : 'Lanjut →';
 
