@@ -101,7 +101,8 @@ function renderSlide() {
         `;
 
     } else if (currentSlide.type === 'multiple-choice') {
-        const opsiHtml = slide.options.map(opsi =>
+        // map digunakan supaya setiap elemn di dalam array bisa dimodifikasi atau diapain kek tanpa harus pakai for loop panjang
+        const opsiHtml = currentSlide.options.map(opsi =>
             `<button class="btn btn-outline-primary w-100 text-start mb-2" onclick="cekPilihan('${opsi}')">${opsi}</button>`
         ).join('');
 
