@@ -1,0 +1,62 @@
+[
+    {
+        "id": "bentuk-umum",
+        "title": "Bentuk Umum & Variabel",
+        "type": "theory",
+        "defaultStatus": "unlocked",
+        "content": [
+            {
+            "slide": 1,
+            "category": "warm-up",
+            "type": "multiple-choice",
+            "question": "Kalau y = -2x² + 3, kurvanya menghadap ke mana?",
+            "options": [
+                "Terbuka ke atas (∪)",
+                "Terbuka ke bawah (∩)"
+            ],
+            "answer": "Terbuka ke bawah (∩)",
+            "explanation": "Karena nilai a negatif (-2), kurva parabola terbuka ke bawah."
+            },
+            {
+            "slide": 2,
+            "category": "concept",
+            "type": "material",
+            "text": "Bentuk umum persamaan kuadrat adalah y = ax² + bx + c. Nilai a mengatur arah bukaan, b menggeser titik puncak ke kiri/kanan, dan c menentukan titik potong di sumbu Y (0, c)."
+            },
+            {
+            "slide": 3,
+            "category": "practice",
+            "type": "graph-slider",
+            "question": "Atur slider agar kurva terbuka ke bawah dan memotong sumbu Y di titik 2.",
+            "options": [],
+            "answer": "a < 0 && c === 2",
+            "explanation": "Nilai a negatif membuat kurva terbuka ke bawah, sedangkan c = 2 menaruh perpotongan sumbu Y di (0, 2)."
+            },
+            {
+            "slide": 4,
+            "category": "practice",
+            "type": "graph-slider",
+            "question": "Atur slider agar kurva menyentuh sumbu X tepat di 1 titik (D = 0).",
+            "options": [],
+            "answer": "a !== 0 && (b * b - 4 * a * c) === 0",
+            "explanation": "Kurva menyinggung sumbu X tepat di satu titik saat nilai diskriminan b² - 4ac = 0."
+            },
+            {
+            "slide": 5,
+            "category": "practice",
+            "type": "graph-slider",
+            "question": "Atur slider agar kurva terbuka ke atas dengan titik puncak tepat di (0, -4).",
+            "options": [],
+            "answer": "a > 0 && b === 0 && c === -4",
+            "explanation": "Nilai a > 0 membuka kurva ke atas, b = 0 menaruh puncak di sumbu Y, dan c = -4 menurunkannya ke (0, -4)."
+            },
+            {
+            "slide": 6,
+            "category": "summary",
+            "type": "material",
+            "text": "Dalam persamaan kuadrat y = ax² + bx + c: nilai a menentukan arah bukaan (atas/bawah), b menggeser sumbu simetri, c mengatur perpotongan di sumbu Y, dan Diskriminan (D = b² - 4ac) menentukan jumlah titik potong di sumbu X."
+            }
+        ]
+    }
+]
+    
